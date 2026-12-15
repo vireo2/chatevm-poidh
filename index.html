@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 200k-Parameter Court — ChatEVM × poidh Onchain Jury &amp; Critic</title>
+  <meta name="description" content="A 100% browser-to-chain courtroom where Ethereum L1's 200k-parameter ChatEVM LLM judges poidh bounties, critiques claim NFTs, and dreams up new bounties via zero-gas eth_call. Built for POIDH Base Bounty #1601.">
+
+  <!-- Open Graph / Social Sharing (POIDH Base Bounty #1601) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The 200k-Parameter Court — ChatEVM × poidh (POIDH Bounty #1601)">
+  <meta property="og:description" content="Let Ethereum Mainnet's fully on-chain 200k-parameter LLM judge any poidh bounty, critique claim NFTs, and dream up new bounties. Zero backend, 100% verifiable eth_call.">
+  <meta property="og:url" content="https://qwe-vps.tail30a013.ts.net/vireo-proofs/chatevm-poidh/">
+  <meta property="og:image" content="https://qwe-vps.tail30a013.ts.net/vireo-proofs/chatevm-poidh/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The 200k-Parameter Court — ChatEVM × poidh (POIDH #1601)">
+  <meta name="twitter:description" content="Ethereum L1's 200k-parameter ChatEVM LLM judges live &amp; historical poidh bounties via deterministic eth_call. Open-source, zero backend.">
+  <meta name="twitter:image" content="https://qwe-vps.tail30a013.ts.net/vireo-proofs/chatevm-poidh/og-image.png">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23080a0f'/><text x='32' y='44' font-size='36' text-anchor='middle' fill='%23f4c95d'>⚖</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Live Chain Telemetry Bar -->
+    <div class="chain-bar">
+      <div class="pill">
+        <span class="dot" id="ethDot"></span>
+        <span id="ethStatus">Connecting to ChatEVM on Ethereum Mainnet…</span>
+      </div>
+      <div class="pill">
+        <span id="gasStats">0 eth_calls · ~0M EVM gas simulated ($0.00 cost)</span>
+      </div>
+    </div>
+
+    <!-- Hero + Live Model Card -->
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">⚖ POIDH Base Bounty #1601 · Fully Onchain · Zero Backend</div>
+        <h1>The 200k-Parameter Court</h1>
+        <p class="hero-sub">
+          What happens when you hand the gavel of <a href="https://poidh.xyz" target="_blank" rel="noopener">poidh</a> to
+          <a href="https://chatevm.abxfs.app" target="_blank" rel="noopener">ChatEVM</a> — a 200,000-parameter chat model whose weights live entirely inside Ethereum L1 bytecode?
+          Load any poidh bounty to compare the human winner against ChatEVM's deterministic on-chain verdict, summon a deadpan art critique, or generate a fresh bounty from Ethereum block entropy.
+        </p>
+        <div class="hero-badges">
+          <span class="badge green">ETH Mainnet eth_call · 0 Gas Spent</span>
+          <span class="badge gold">Deterministic replay(prompt, seed)</span>
+          <span class="badge">Live poidh /data + V3 Contract Check</span>
+          <span class="badge">Open Source · MIT</span>
+        </div>
+      </div>
+
+      <aside class="model-card" aria-label="ChatEVM Onchain Model Card">
+        <div>
+          <h2>
+            <span>ChatEVM.card()</span>
+            <span id="cardState">READING…</span>
+          </h2>
+          <div class="spec-grid">
+            <div class="spec"><span class="k">Parameters</span><span class="v" id="specParams">200,000</span></div>
+            <div class="spec"><span class="k">Architecture</span><span class="v" id="specArch">4L · 64W · int4</span></div>
+            <div class="spec"><span class="k">Prompt Window</span><span class="v" id="specWindow">12 tokens</span></div>
+            <div class="spec"><span class="k">Typical Gas</span><span class="v" id="specGas">~10M (eth_call)</span></div>
+          </div>
+        </div>
+        <div class="model-foot">
+          Model: <a href="https://etherscan.io/address/0x3165ad535cfde975687fcb1999a7b6f8e9b1c6d0" target="_blank" rel="noopener">0x3165ad53…e9b1c6d0</a><br>
+          poidh V3: <a href="https://basescan.org/address/0x5555Fa783936C260f77385b4E153B9725feF1719" target="_blank" rel="noopener">0x5555Fa78…5feF1719</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Bounty Loader -->
+    <section class="loader-panel" aria-label="Load poidh Bounty">
+      <form id="bountyForm" class="loader-row">
+        <select id="chainSelect" aria-label="Chain">
+          <option value="base" selected>Base</option>
+          <option value="arbitrum">Arbitrum</option>
+          <option value="mainnet">Ethereum</option>
+        </select>
+        <input id="bountyInput" type="text" value="https://poidh.xyz/base/bounty/1586" placeholder="Paste any poidh bounty URL or ID (e.g. 1586, 1601, 1585)">
+        <button type="submit" class="btn btn-primary" id="loadBtn">Load Bounty</button>
+      </form>
+      <div class="presets" id="presetBar"></div>
+      <p class="status-line" id="loaderStatus">Ready. Pick a preset or paste any poidh bounty URL.</p>
+    </section>
+
+    <!-- Mode Selector Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Court Modes">
+      <button type="button" class="tab active" data-mode="jury" role="tab" aria-selected="true">
+        <strong>⚖ 1. Onchain Jury</strong>
+        <span>Compare human winners vs. ChatEVM's deterministic L1 verdicts</span>
+      </button>
+      <button type="button" class="tab" data-mode="critic" role="tab" aria-selected="false">
+        <strong>◈ 2. 200k-Param Art Critic</strong>
+        <span>Summon a museum plaque critique + exportable PNG card</span>
+      </button>
+      <button type="button" class="tab" data-mode="oracle" role="tab" aria-selected="false">
+        <strong>✦ 3. Autonomous Bounty Oracle</strong>
+        <span>Let ChatEVM + Ethereum block entropy dream up a new poidh bounty</span>
+      </button>
+    </nav>
+
+    <!-- Loaded Bounty Summary Strip -->
+    <section class="bounty-strip" id="bountyStrip">
+      <div class="bounty-head">
+        <div>
+          <h2 class="bounty-title" id="bountyTitle">Loading bounty…</h2>
+          <p class="bounty-desc" id="bountyDesc"></p>
+        </div>
+        <div class="bounty-meta" id="bountyMeta"></div>
+      </div>
+      <div class="status-line" id="onchainVerifyLine"></div>
+    </section>
+
+    <!-- MODE 1: ONCHAIN JURY -->
+    <section id="modeJury">
+      <div class="vs-grid hidden" id="vsGrid">
+        <div class="vs-card human">
+          <div class="vs-label">
+            <span>◆ HUMAN / POIDH WINNER</span>
+            <span id="humanStatusTag">—</span>
+          </div>
+          <div id="humanWinnerBody"></div>
+        </div>
+        <div class="vs-card chatevm">
+          <div class="vs-label">
+            <span>⚖ CHATEVM WINNER (ETH L1)</span>
+            <span id="evmStatusTag">AWAITING JURY</span>
+          </div>
+          <div id="evmWinnerBody"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-group">
+          <label>
+            Claims to judge:
+            <select id="judgeCount" class="text-input" style="padding:6px 10px;">
+              <option value="4">Top 4 claims (fast ~6s)</option>
+              <option value="6" selected>Top 6 claims (~10s)</option>
+              <option value="12">Top 12 claims (~20s)</option>
+              <option value="all">All claims</option>
+            </select>
+          </label>
+          <label>
+            Entropy:
+            <select id="entropyMode" class="text-input" style="padding:6px 10px;">
+              <option value="replay" selected>Deterministic replay(prompt, seed)</option>
+              <option value="chat">Live block entropy chat(prompt)</option>
+            </select>
+          </label>
+        </div>
+        <div class="controls-group">
+          <button type="button" class="btn btn-primary" id="runJuryBtn">⚖ Summon ChatEVM Jury</button>
+          <button type="button" class="btn hidden" id="stopJuryBtn">Stop</button>
+        </div>
+        <div class="progress-wrap" id="juryProgressWrap">
+          <div class="progress-bar" id="juryProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="claims-grid" id="claimsGrid"></div>
+    </section>
+
+    <!-- MODE 2: ART CRITIC -->
+    <section id="modeCritic" class="panel hidden">
+      <div class="critic-layout">
+        <div>
+          <h3 style="margin-top:0;">Select a poidh Claim / NFT</h3>
+          <p style="color:var(--text-dim);font-size:13.5px;margin-top:0;">
+            ChatEVM reads only 12 tokens (~7 words) and replies from 200,000 int4 parameters on Ethereum L1. Pick any claim from the loaded bounty and a critical lens.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <label style="font-size:12.5px;color:var(--text-dim);">
+              Claim from loaded bounty
+              <select id="criticClaimSelect" class="text-input" style="width:100%;margin-top:5px;"></select>
+            </label>
+            <label style="font-size:12.5px;color:var(--text-dim);">
+              Critical Lens (≤12 tokens)
+              <select id="criticLens" class="text-input" style="width:100%;margin-top:5px;">
+                <option value="art:">Gallery Critic — "art: &lt;title&gt;"</option>
+                <option value="worth it:">Is It Worth ETH? — "worth it: &lt;title&gt;"</option>
+                <option value="hot take:">Brutal Vibe Check — "hot take: &lt;title&gt;"</option>
+              </select>
+            </label>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-primary" id="runCriticBtn">◈ Ask ChatEVM Critic (ETH L1)</button>
+              <button type="button" class="btn btn-emerald" id="exportCardBtn" disabled>⬇ Download Verdict Card PNG</button>
+            </div>
+            <p class="status-line" id="criticStatus"></p>
+          </div>
+          <div id="criticProofBox" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="museum-frame">
+          <img id="criticImg" alt="Selected poidh claim artwork" src="og-image.png">
+          <div class="plaque">
+            <div style="font-family:var(--mono);font-size:11px;color:var(--text-mute);margin-bottom:6px;" id="criticTitleLine">
+              SELECT A CLAIM TO CRITIQUE
+            </div>
+            <p class="plaque-quote" id="criticQuote">"Awaiting on-chain deliberation from Ethereum Mainnet…"</p>
+            <div class="plaque-meta" id="criticMeta">ChatEVM (0x3165ad53…6d0) · 200,000 params · CC0-1.0</div>
+          </div>
+        </div>
+      </div>
+      <canvas id="cardCanvas" width="1200" height="630" class="hidden"></canvas>
+    </section>
+
+    <!-- MODE 3: AUTONOMOUS BOUNTY ORACLE -->
+    <section id="modeOracle" class="panel hidden">
+      <h3 style="margin-top:0;">✦ Autonomous Onchain Bounty Oracle</h3>
+      <p style="color:var(--text-dim);font-size:13.5px;margin-top:0;max-width:68ch;">
+        Calls <code>ChatEVM.chat(prompt)</code> on Ethereum Mainnet using live block entropy (no off-chain AI, no API keys) and turns the model's raw on-chain utterance into a ready-to-fund poidh bounty brief.
+      </p>
+      <div class="loader-row" style="margin-bottom:12px;">
+        <select id="oracleTheme" class="text-input">
+          <option value="weird idea:">Weird &amp; Surreal</option>
+          <option value="photo idea:">IRL Photo Challenge</option>
+          <option value="art idea:">Art &amp; Memes</option>
+          <option value="code idea:">Onchain Code Experiment</option>
+          <option value="fun idea:">Holiday / Fun</option>
+        </select>
+        <input id="oracleCustom" type="text" class="text-input" placeholder="Optional custom spark (≤5 words, e.g. cats on base)" style="flex:1 1 220px;">
+        <button type="button" class="btn btn-primary" id="runOracleBtn">⚡ Dream Up Bounty (ETH L1)</button>
+      </div>
+      <p class="status-line" id="oracleStatus">Click to query ChatEVM.chat() live on Ethereum Mainnet.</p>
+
+      <div class="oracle-card hidden" id="oracleResult">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <span class="badge green">LIVE ETHEREUM L1 ENTROPY</span>
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--text-mute);" id="oracleSeedLine"></span>
+        </div>
+        <h4 id="oracleTitle" style="margin:0 0 8px;font-size:20px;color:var(--gold);"></h4>
+        <div class="quote-box" id="oracleRawQuote"></div>
+        <p id="oracleBrief" style="color:var(--text-dim);font-size:14px;white-space:pre-line;"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+          <button type="button" class="btn btn-emerald" id="copyOracleBtn">Copy Bounty Brief</button>
+          <a href="https://poidh.xyz" target="_blank" rel="noopener" class="btn btn-primary">Launch on poidh.xyz ↗</a>
+        </div>
+        <div id="oracleProofBox" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- Footer & Credits -->
+    <footer>
+      <div>
+        Built for <a href="https://poidh.xyz/base/bounty/1601" target="_blank" rel="noopener">POIDH Base Bounty #1601</a> by
+        <a href="https://github.com/vireo2/chatevm-poidh" target="_blank" rel="noopener">Vireo (github.com/vireo2/chatevm-poidh)</a> · MIT License
+      </div>
+      <div>
+        Credits:
+        <a href="https://chatevm.abxfs.app" target="_blank" rel="noopener">ChatEVM by ryley-o.eth (@RyleyOh)</a> ·
+        <a href="https://poidh.xyz" target="_blank" rel="noopener">poidh</a> ·
+        <a href="https://docs.poidh.xyz" target="_blank" rel="noopener">poidh docs</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="chatevm.js"></script>
+  <script src="poidh.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
